@@ -170,6 +170,7 @@ html:has(.menu[open]){overflow:hidden}
 .ring{position:absolute;right:-12vw;top:-18vw;width:46vw;aspect-ratio:1;border-radius:50%;border:2px solid var(--red-ink);opacity:.5;will-change:transform}
 footer{background:var(--ink);color:color-mix(in srgb,var(--bg) 60%,transparent);font-size:14px;border-top:1px solid color-mix(in srgb,var(--bg) 14%,transparent)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px}
+#about + #work{padding-top:0}
 
 @media(max-width:900px){
   .hero-foot{grid-template-columns:minmax(0,1fr);gap:32px}
@@ -206,9 +207,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
   <div class="menu-top"><a class="mark" href="#top">Vaibhav Rana</a><button class="menu-btn" id="menuClose" type="button"><span>Close</span></button></div>
   <div class="menu-in">
     <nav aria-label="Main"><ul>
+      <li><a href="#about">About</a></li>
       <li><a href="#work">Work</a></li>
       <li><a href="#posters">Posters</a></li>
-      <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul></nav>
     <div class="cta">
@@ -236,6 +237,20 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
 
   <div class="marq" aria-hidden="true"><div id="marq"></div></div>
 
+  <section class="band" id="about">
+    <div class="wrap about">
+      <div class="portrait cutout">
+        <img data-speed=".06" alt="Illustrated portrait of Vaibhav Rana" src="img/vaibhav-illustration.webp">
+      </div>
+      <div>
+        <h2>About me</h2>
+        <p class="lead">I bring ideas to life visually, from <mark>social posts</mark> to <mark>website layouts</mark> and <mark>print</mark>.</p>
+        <p class="body">I'm a multidisciplinary Visual Designer with a strong background in creating impactful visual identities, compelling digital creatives, and user-focused experiences. I combine creative thinking, strategic design, and emerging technologies to transform ideas into meaningful visual solutions across branding, graphic design, UI/UX, and digital media. Driven by curiosity and innovation, I constantly explore new ways to push creative boundaries and bring ideas to life.</p>
+        <div class="skills" id="skills"></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" id="work">
     <div class="wrap">
       <div class="head">
@@ -253,20 +268,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;
         <p>Campaign and social posters built in Illustrator and Photoshop. Keep scrolling to move through them.</p>
       </div>
       <div class="track" id="track"></div>
-    </div>
-  </section>
-
-  <section class="band" id="about">
-    <div class="wrap about">
-      <div class="portrait cutout">
-        <img data-speed=".06" alt="Illustrated portrait of Vaibhav Rana" src="img/vaibhav-illustration.webp">
-      </div>
-      <div>
-        <h2>About me</h2>
-        <p class="lead">I bring ideas to life visually, from <mark>social posts</mark> to <mark>website layouts</mark> and <mark>print</mark>.</p>
-        <p class="body">I'm a multidisciplinary Visual Designer with a strong background in creating impactful visual identities, compelling digital creatives, and user-focused experiences. I combine creative thinking, strategic design, and emerging technologies to transform ideas into meaningful visual solutions across branding, graphic design, UI/UX, and digital media. Driven by curiosity and innovation, I constantly explore new ways to push creative boundaries and bring ideas to life.</p>
-        <div class="skills" id="skills"></div>
-      </div>
     </div>
   </section>
 
