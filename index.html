@@ -132,6 +132,26 @@ html:has(.menu[open],#posterBox[open]) .fab-resume{opacity:0;pointer-events:none
 .proj.grid .thumbs{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:28px}
 .proj.grid .thumbs img{border-radius:18px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .proj.grid .thumbs img:hover{transform:translateY(-4px)}
+.proj.videos,.proj.videos:nth-child(even){grid-template-columns:minmax(0,1fr);width:min(960px,100%);margin-inline:auto;gap:0;text-align:center}
+.vid-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;text-align:left}
+.vid-head h3{font-size:clamp(30px,3.6vw,52px);font-weight:800;margin:0}
+.vid-head p{color:var(--mute);max-width:44ch;margin:0}
+.proj.videos .tags{justify-content:center;margin:32px 0 26px}
+.vid-cta{display:flex;justify-content:center}
+.vid-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 26px;border-radius:99px;border:1.5px solid var(--ink);font-weight:600;text-decoration:none;color:var(--ink);transition:color .35s cubic-bezier(.16,1,.3,1),border-color .35s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.vid-btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--red-ink);transform:scaleX(0);transform-origin:right;transition:transform .42s cubic-bezier(.16,1,.3,1)}
+.vid-btn:hover{color:light-dark(#fff,#111);border-color:var(--red-ink);transform:translateY(-2px)}
+.vid-btn:hover::before{transform:scaleX(1);transform-origin:left}
+.vid-btn:active{transform:translateY(1px) scale(.98)}
+.vid-preview{margin:0 auto 30px;width:100%;text-align:left}
+.vid-stage{position:relative;background:#0d0c12;border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 24px 56px -24px rgba(0,0,0,.35)}
+.vid-stage video{display:block;width:100%;aspect-ratio:16/9;max-height:520px;background:#07060a;object-fit:contain}
+.vid-skip{position:absolute;top:14px;z-index:3;width:44px;height:44px;border-radius:99px;border:1px solid rgba(255,255,255,.24);background:rgba(13,12,18,.72);color:#fff;backdrop-filter:blur(8px);display:grid;place-items:center;cursor:pointer;transition:background .25s,border-color .25s,color .25s,transform .2s}
+.vid-skip.prev{left:14px}
+.vid-skip.next{right:14px}
+.vid-skip:hover{background:var(--violet);color:#111;border-color:var(--violet);transform:scale(1.06)}
+.vid-skip:active{transform:scale(.95)}
+.vid-skip svg{width:16px;height:16px}
 
 /* posters reel flux carousel */
 .reel-band{position:relative;background:var(--red);color:#fff;overflow:hidden}
@@ -351,7 +371,7 @@ const P=[
  {t:'Container Packaging',k:'Packaging',d:'A container system with clean labels and a strong shelf presence, shown in mockups from every angle.',tools:['Illustrator','Photoshop'],u:'223706283/Container-Packaging-design',i:['aa1cb8223706283.67fdfb1f924f6.webp','8b0cd0223706283.67fdfb1f916d7.webp','658b06223706283.67fdfb1f91bb5.webp','e1ca76223706283.67fdfb1f90c53.webp']},
  {t:'Mascot Moodboarding',k:'Character · Branding',d:'Exploring a brand mascot from moodboard to expressions, poses and colour.',tools:['Illustrator','Photoshop'],u:'223578003/Mascot-Moodboarding',i:['mascot-hangtag.jpg','d2c198223578003.67fba1c5ed152.webp','c5d76f223578003.67fcab02c677a.webp','0a930f223578003.67fba2ee892d2.webp']},
  {t:'Spider-Web Effect',k:'Photo manipulation',d:'A web-shattered type and image effect built layer by layer in Photoshop.',tools:['Illustrator','Photoshop'],u:'224390081/Spider-Web-Effect',grid:true,i:['483798224390081.680a141adecc7.webp','d734e4224390081.680a14189560a.webp','dba663224390081.680a141894dd9.webp','8e8819224390081.680a141a415d9.webp']},
- {t:'Brand Videos',k:'Motion · Video editing',d:'Product and social videos made for Nutritap Technologies, animated in After Effects.',tools:['After Effects','Photoshop'],u:'228085249/Videos',cover:'img/videos.webp',i:[]},
+ {t:'Brand Videos',d:'Product and social videos made for brands including video editing, motion graphic, tracking etc.',tools:['After Effects','Premiere Pro','Photoshop','Illustrator'],u:'228085249/Videos',videos:true,i:[]},
 ];
 const POST=['8469bd222949015.67efd2f36b2f4.webp','0250f9222949015.67efd2f36a403.webp','730072222949015.67efd2f369d20.webp','3caad6222949015.67efd2f36ab17.webp','c889f2222949015.67efd2f369868.webp','af1150222949015.67efd2f36af17.webp','adb278222949015.67fb97bbba836.webp'];
 const SK=[
@@ -363,7 +383,36 @@ const SK=[
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-document.getElementById('projects').innerHTML=P.map((p,n)=>`
+const VIDS=[
+ {s:'4700bc',t:'4700BC',d:'0:47'},
+ {s:'4700bc-recovered',t:'4700BC (Recovered)',d:'0:24'},
+ {s:'aerocity-3',t:'Aerocity 3',d:'0:32'},
+ {s:'b2b-included',t:'B2B Included',d:'1:16'},
+ {s:'b2b-new-1-edit',t:'B2B New 1 Edit',d:'0:40'},
+ {s:'b2b-process-flow',t:'B2B Process Flow',d:'0:09'},
+ {s:'brand-video',t:'Brand Video',d:'1:12'},
+ {s:'clear-water',t:'Clear Water',d:'0:39'},
+ {s:'intro-commercial-new',t:'Intro Commercial',d:'0:41'},
+ {s:'nutritap-vid-2',t:'Nutritap Vid 2',d:'0:36'},
+ {s:'office-trip-2',t:'Office Trip 2',d:'0:50'},
+ {s:'point-of-sale-vid',t:'Point of Sale',d:'0:52'},
+];
+document.getElementById('projects').innerHTML=P.map((p,n)=>p.videos?`
+ <div class="proj videos">
+  <div class="vid-head">
+   <h3>${esc(p.t)}</h3>
+   <p>${esc(p.d)}</p>
+  </div>
+  <ul class="tags">${p.tools.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <div class="vid-preview">
+   <div class="vid-stage">
+    <button type="button" class="vid-skip prev" id="vidPrev" aria-label="Previous video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg></button>
+    <button type="button" class="vid-skip next" id="vidNext" aria-label="Next video"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3l5 5-5 5"/></svg></button>
+    <video id="vidPlayer" autoplay muted controls playsinline preload="auto" poster="videos/${VIDS[0].s}.webp" src="videos/${VIDS[0].s}.mp4"></video>
+   </div>
+  </div>
+  <div class="vid-cta"><a class="vid-btn" href="${G+p.u}" target="_blank" rel="noopener">View on Behance →</a></div>
+ </div>`:`
  <a class="proj${p.grid?' grid':''}" href="${G+p.u}" target="_blank" rel="noopener">
   ${p.grid?'':`<div class="frame${p.wide?' wide':''}${p.fit?' fit':''}"${p.fit?` style="aspect-ratio:${p.fit}"`:''}><span class="chip">${esc(p.k)}</span><img ${p.fit?'':'data-speed=".1" '}loading="lazy" alt="${esc(p.t)} by Vaibhav Rana" src="${p.cover||C+p.i[0]}"></div>`}
   <div class="info">
@@ -508,6 +557,32 @@ if(!still){
 /* single-file build: use embedded images and resume when present */
 if(window.IMG)document.querySelectorAll('img').forEach(i=>{const f=(i.getAttribute('src')||'').replace(/^img\//,'');if(IMG[f])i.src=IMG[f];});
 if(window.RESUME){const b=atob(RESUME.split(',')[1]),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const url=URL.createObjectURL(new Blob([u],{type:'application/pdf'}));document.querySelectorAll('[data-resume]').forEach(a=>a.href=url);}
+
+/* brand videos sequential autoplay */
+const vidThumb=s=>(window.IMG&&IMG['videos/'+s+'.webp'])||'videos/'+s+'.webp';
+const vp=document.getElementById('vidPlayer');
+let vIdx=0,vidOn=false;
+if(vp){
+  vp.muted=true;vp.defaultMuted=true;vp.playsInline=true;
+  vp.poster=vidThumb(VIDS[0].s);
+  const tryPlay=()=>{const p=vp.play();if(p)p.catch(()=>{vp.muted=true;vp.play().catch(()=>{});});};
+  const setVideo=idx=>{
+    vIdx=((idx%VIDS.length)+VIDS.length)%VIDS.length;
+    const v=VIDS[vIdx];
+    vp.poster=vidThumb(v.s);vp.src='videos/'+v.s+'.mp4';
+    vp.load();tryPlay();
+  };
+  vp.addEventListener('ended',()=>setVideo(vIdx+1));
+  vp.addEventListener('canplay',()=>{if(vidOn&&vp.paused)tryPlay();});
+  document.getElementById('vidPrev')?.addEventListener('click',()=>setVideo(vIdx-1));
+  document.getElementById('vidNext')?.addEventListener('click',()=>setVideo(vIdx+1));
+  new IntersectionObserver(([e])=>{
+    vidOn=e.isIntersecting;
+    if(vidOn)tryPlay();
+    else vp.pause();
+  },{threshold:.01}).observe(vp);
+  tryPlay();
+}
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const nav=document.getElementById('nav');
 const par=[...document.querySelectorAll('[data-speed]')];
